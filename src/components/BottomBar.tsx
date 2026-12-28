@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { useSyncExternalStore } from 'react'
 import { pagePath, strings, type Lang } from '../i18n.ts'
 import { listPosts, type Post } from '../posts.ts'
 
@@ -28,12 +29,23 @@ function Step({
     )
 }
 
+declare const __BUILD_YEAR__: number
+
+/** Tahun saat build dulu agar cocok dengan HTML-nya, lalu tahun di browser pembaca. */
+const useYear = () =>
+    useSyncExternalStore(
+        () => () => {},
+        () => new Date().getFullYear(),
+        () => __BUILD_YEAR__
+    )
+
 export function BottomBar({ lang, post }: { lang: Lang; post?: Post }) {
     const t = strings[lang]
+    const year = useYear()
     if (!post)
         return (
             <footer className={bar}>
-                <p>&copy; Anifyuli</p>
+                <p>&copy; {year} Anifyuli</p>
                 <a className="link" href="https://github.com/Anifyuli/jots">
                     {t.source}
                 </a>

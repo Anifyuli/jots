@@ -7,6 +7,7 @@ import { posts } from './scripts/posts.ts'
 // https://vite.dev/config/
 export default defineConfig({
     base: '/jots/',
+    define: { __BUILD_YEAR__: new Date().getFullYear() },
     devtools: {
         // Remove this `apply` property to enable devtools for build as well
         apply: 'serve',
