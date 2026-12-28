@@ -8,7 +8,6 @@ import {
 } from 'lucide-react'
 import { pagePath, portfolio, strings, type Lang } from '../i18n.ts'
 import type { Post } from '../posts.ts'
-import logo from './logo.svg?raw'
 import { LangSwitcher } from './LangSwitcher.tsx'
 import { ThemeSwitcher } from './ThemeSwitcher.tsx'
 
@@ -23,6 +22,8 @@ const links = [
 const item =
     'btn h-11 gap-1.5 border-0 px-3 text-sm font-medium lg:gap-2 lg:px-4'
 
+const green = 'text-[light-dark(#79740e,#a9b665)]'
+
 export function Navbar({ lang, post }: { lang: Lang; post?: Post }) {
     const { nav } = strings[lang]
     const current = post ? 'true' : 'page'
@@ -31,14 +32,18 @@ export function Navbar({ lang, post }: { lang: Lang; post?: Post }) {
             <div className="flex flex-1">
                 <a
                     href={portfolio(lang)}
-                    aria-label="Anifyuli"
-                    className="flex h-11 items-center rounded-full bg-base-100 px-4"
+                    aria-label="anifyuli@github"
+                    className="flex h-11 items-center rounded-full bg-base-100 px-3 font-mono text-[13px] font-bold whitespace-nowrap sm:px-4 sm:text-sm lg:text-base"
                 >
-                    {/* Inline supaya warnanya ikut tema: huruf warna teks, garis warna aksen. */}
-                    <span
-                        className="[&>svg]:h-6 [&>svg]:w-auto sm:[&>svg]:h-7"
-                        dangerouslySetInnerHTML={{ __html: logo }}
-                    />
+                    {/* Prompt yang sama dengan terminal di slide Tentang, host-nya GitHub Pages. */}
+                    <span translate="no">
+                        <span className={green}>anifyuli</span>@github
+                        <span className="hidden lg:inline">
+                            {' '}
+                            <span className={green}>~</span>&gt;
+                            <span className="ml-2 inline-block h-[1.1em] w-[0.55em] bg-accent align-text-bottom" />
+                        </span>
+                    </span>
                 </a>
             </div>
             <nav className="hidden items-center gap-1 md:flex lg:gap-1.5">
