@@ -54,7 +54,7 @@ export function BottomBar({ lang, post }: { lang: Lang; post?: Post }) {
     const items = listPosts(lang)
     const i = items.indexOf(post)
     return (
-        <nav aria-label={t.nav.blog} className={bar}>
+        <nav aria-label="Jots" className={bar}>
             <p className="w-24 tabular-nums">
                 {i + 1} / {items.length}
             </p>

@@ -28,8 +28,8 @@ const en = {
         'Notes on programming, Linux and open source by Moh. Anif Yuliansyah (Anifyuli).',
     tagline: 'Notes on programming, Linux and open source.',
     nav: {
-        blog: 'Blog',
         about: 'About',
+        skills: 'Skills',
         projects: 'Projects',
         contact: 'Contact',
     },
@@ -54,8 +54,8 @@ const id: typeof en = {
         'Catatan seputar pemrograman, Linux, dan open source dari Moh. Anif Yuliansyah (Anifyuli).',
     tagline: 'Catatan seputar pemrograman, Linux, dan open source.',
     nav: {
-        blog: 'Blog',
         about: 'Tentang',
+        skills: 'Keahlian',
         projects: 'Proyek',
         contact: 'Kontak',
     },
@@ -79,8 +79,8 @@ const ja: typeof en = {
         'Moh. Anif Yuliansyah(Anifyuli)による、プログラミング、Linux、オープンソースについての覚え書き。',
     tagline: 'プログラミング、Linux、オープンソースについての覚え書き。',
     nav: {
-        blog: 'ブログ',
         about: '自己紹介',
+        skills: 'スキル',
         projects: '制作物',
         contact: '連絡先',
     },
