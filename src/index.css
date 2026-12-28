@@ -99,12 +99,14 @@
     }
 }
 
+/* Berkas milik situs utama: URL-nya sama supaya tidak diunduh dua kali. */
 @font-face {
     font-family: 'Roboto Flex';
     font-weight: 400 800;
     font-stretch: 100% 151%;
     font-display: swap;
-    src: url('/fonts/roboto-flex.woff2') format('woff2');
+    src: url('https://anifyuli.github.io/fonts/roboto-flex.woff2')
+        format('woff2');
 }
 
 /* Aturan wajib di dalam layer supaya utility Tailwind (mis. p-0) tetap menang. */
@@ -123,6 +125,17 @@
     }
     svg {
         flex-shrink: 0;
+    }
+}
+
+@layer components {
+    /* Navbar dan bottom bar melayang di atas isi: hanya pill-nya yang terlihat dan bisa diklik. */
+    .floating {
+        @apply pointer-events-none absolute inset-x-0 z-10 drop-shadow-md;
+        --btn-color: var(--container);
+    }
+    .floating :is(a, button, ul) {
+        pointer-events: auto;
     }
 }
 

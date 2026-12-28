@@ -5,11 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Jots | Anifyuli</title>
     <meta name="author" content="Moh. Anif Yuliansyah" />
-    <meta name="theme-color" content="#282828" />
+    <meta name="theme-color" content="#32302f" />
     <meta property="og:site_name" content="Jots" />
     <meta property="og:image" content="https://anifyuli.github.io/img/og-square.jpg" />
-    <link rel="icon" id="favicon" type="image/svg+xml" href="/svg/favicon-l.svg" />
-    <link rel="preload" as="font" type="font/woff2" href="/fonts/roboto-flex.woff2" crossorigin />
+    <link rel="icon" type="image/svg+xml" href="/svg/favicon.svg" />
+    <link rel="preload" as="font" type="font/woff2" href="https://anifyuli.github.io/fonts/roboto-flex.woff2" crossorigin />
+    <!-- Situs utama cuma prefetch: temanya dibaca sekali saat dibuka, jadi jangan dijalankan lebih awal. -->
+    <script type="speculationrules">
+      {
+        "prefetch": [
+          { "where": { "and": [{ "href_matches": "/*" }, { "not": { "href_matches": "/jots/*" } }] }, "eagerness": "moderate" }
+        ],
+        "prerender": [{ "where": { "href_matches": "/jots/*" }, "eagerness": "moderate" }]
+      }
+    </script>
     <script>
       // Jalan sebelum render pertama supaya tema tidak berkedip.
       (function () {
@@ -18,12 +27,15 @@
           var stored = localStorage.getItem("theme");
           var dark = stored === "dark" || (stored !== "light" && mq.matches);
           document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
-          document.getElementById("favicon").href = "%BASE_URL%svg/favicon-" + (dark ? "d" : "l") + ".svg";
-          document.querySelector("meta[name=theme-color]").content = dark ? "#282828" : "#f9f5d7";
+          document.querySelector("meta[name=theme-color]").content = dark ? "#32302f" : "#f2e5bc";
         }
         applyTheme();
         mq.addEventListener("change", applyTheme);
         window.addEventListener("storage", applyTheme);
+        // Tema bisa diganti setelah halaman ini disiapkan di latar belakang; baca ulang saat dibuka.
+        document.addEventListener("prerenderingchange", function () {
+          window.dispatchEvent(new Event("storage"));
+        });
       })();
     </script>
   </head>

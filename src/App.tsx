@@ -20,9 +20,9 @@ export default function App({ lang, post, html = '' }: Page) {
     useEffect(() => main.current!.focus({ preventScroll: true }), [])
 
     return (
-        <div className="grid h-dvh grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto] overflow-hidden bg-base-100 text-base-content">
+        <div className="relative h-dvh overflow-hidden bg-base-200 text-base-content">
             <Navbar lang={lang} post={post} />
-            <div className="relative mx-2 overflow-hidden rounded-box bg-base-200 sm:mx-4">
+            <div className="relative h-full overflow-hidden">
                 <Particles />
                 <Ornament
                     shape={post ? 'cookie' : 'flower'}
@@ -35,9 +35,9 @@ export default function App({ lang, post, html = '' }: Page) {
                 <main
                     ref={main}
                     tabIndex={-1}
-                    className="relative h-full [scrollbar-width:thin] overflow-y-auto outline-none"
+                    className="relative h-full scroll-py-20 [scrollbar-width:thin] overflow-y-auto outline-none"
                 >
-                    <div className="mx-auto w-full max-w-6xl px-3 py-8 sm:px-10 lg:px-14 lg:py-12">
+                    <div className="mx-auto w-full max-w-6xl px-3 pt-22 pb-24 sm:px-10 lg:px-14 lg:pt-28 short:pt-18 short:pb-18">
                         {post ? (
                             <Article post={post} html={html} />
                         ) : (

@@ -6,8 +6,9 @@ import {
     NotebookPen,
     Wrench,
 } from 'lucide-react'
-import { base, pagePath, portfolio, strings, type Lang } from '../i18n.ts'
+import { pagePath, portfolio, strings, type Lang } from '../i18n.ts'
 import type { Post } from '../posts.ts'
+import logo from './logo.svg?raw'
 import { LangSwitcher } from './LangSwitcher.tsx'
 import { ThemeSwitcher } from './ThemeSwitcher.tsx'
 
@@ -20,47 +21,50 @@ const links = [
 ] as const
 
 const item =
-    'btn h-10 gap-1.5 btn-ghost px-2.5 text-sm font-medium lg:gap-2 lg:px-4'
+    'btn h-11 gap-1.5 border-0 px-3 text-sm font-medium lg:gap-2 lg:px-4'
 
 export function Navbar({ lang, post }: { lang: Lang; post?: Post }) {
     const { nav } = strings[lang]
     const current = post ? 'true' : 'page'
     return (
-        <header className="flex h-16 items-center justify-between px-4 sm:px-6 short:h-12">
-            <a href={portfolio(lang)}>
-                <img
-                    src={`${base}svg/Anifyuli.svg`}
-                    alt="Anifyuli"
-                    width={184}
-                    height={47}
-                    className="h-7 w-auto sm:h-8"
-                />
-            </a>
-            <div className="flex items-center sm:gap-1">
-                <nav className="hidden gap-1 md:flex">
-                    {links.map(({ key, Icon }) => (
-                        <a
-                            key={key}
-                            href={`${portfolio(lang)}#${key}`}
-                            className={item}
-                        >
-                            <Icon className="hidden h-5 w-5 lg:block" />{' '}
-                            {nav[key]}
-                        </a>
-                    ))}
+        <header className="floating top-0 flex h-16 items-center justify-between gap-2 px-4 short:h-14">
+            <div className="flex flex-1">
+                <a
+                    href={portfolio(lang)}
+                    aria-label="Anifyuli"
+                    className="flex h-11 items-center rounded-full bg-base-100 px-4"
+                >
+                    {/* Inline supaya warnanya ikut tema: huruf warna teks, garis warna aksen. */}
+                    <span
+                        className="[&>svg]:h-6 [&>svg]:w-auto sm:[&>svg]:h-7"
+                        dangerouslySetInnerHTML={{ __html: logo }}
+                    />
+                </a>
+            </div>
+            <nav className="hidden items-center gap-1 md:flex lg:gap-1.5">
+                {links.map(({ key, Icon }) => (
                     <a
-                        href={pagePath(lang)}
-                        aria-current={current}
-                        className={`${item} bg-container text-on-container`}
+                        key={key}
+                        href={`${portfolio(lang)}#${key}`}
+                        className={item}
                     >
-                        <NotebookPen className="hidden h-5 w-5 lg:block" /> Jots
+                        <Icon className="hidden h-5 w-5 lg:block" /> {nav[key]}
                     </a>
-                </nav>
+                ))}
+                <a
+                    href={pagePath(lang)}
+                    aria-current={current}
+                    className={`${item} btn-primary`}
+                >
+                    <NotebookPen className="hidden h-5 w-5 lg:block" /> Jots
+                </a>
+            </nav>
+            <div className="flex flex-1 items-center justify-end gap-1 lg:gap-1.5">
                 <a
                     href={pagePath(lang)}
                     aria-label="Jots"
                     aria-current={current}
-                    className="btn btn-circle h-11 w-11 bg-container btn-ghost text-on-container md:hidden"
+                    className="btn btn-circle h-11 w-11 border-0 btn-primary md:hidden"
                 >
                     <NotebookPen className="h-5 w-5" />
                 </a>
@@ -69,7 +73,7 @@ export function Navbar({ lang, post }: { lang: Lang; post?: Post }) {
                     target="_blank"
                     rel="me noopener"
                     aria-label="GitHub"
-                    className="btn hidden btn-circle h-11 w-11 btn-ghost sm:inline-flex"
+                    className="btn hidden btn-circle h-11 w-11 border-0 sm:inline-flex"
                 >
                     <Github className="h-5 w-5" />
                 </a>

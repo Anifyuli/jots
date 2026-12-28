@@ -9,11 +9,20 @@ import {
 import sharp from 'sharp'
 import { pages } from '../node_modules/.ssr/entry-server.js'
 
-const template = readFileSync('dist/index.html', 'utf8')
 const swap = (html, from, to) => {
     if (!html.includes(from)) throw new Error(`index.html: ${from} tidak ada`)
     return html.replace(from, () => to)
 }
+
+// CSS ditanam di HTML supaya tampilan pertama tidak menunggu unduhan kedua.
+const [cssFile] = globSync('dist/assets/index-*.css')
+const css = readFileSync(cssFile, 'utf8')
+const source = readFileSync('dist/index.html', 'utf8')
+const [cssLink] = source.match(/<link[^>]+rel="stylesheet"[^>]*>/) ?? [
+    '<link stylesheet>',
+]
+const template = swap(source, cssLink, `<style>${css}</style>`)
+rmSync(cssFile)
 
 // PNG/JPEG di public/img/ disajikan sebagai WebP; yang diubah hanya salinannya di dist/.
 const raster = /\.(png|jpe?g)$/i

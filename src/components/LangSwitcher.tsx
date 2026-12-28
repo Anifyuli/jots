@@ -9,7 +9,7 @@ export function LangSwitcher({ lang, post }: { lang: Lang; post?: Post }) {
                 type="button"
                 popoverTarget="languages"
                 aria-label={`${strings[lang].language}: ${langName[lang]}`}
-                className="btn btn-circle h-11 w-11 btn-ghost"
+                className="btn btn-circle h-11 w-11 border-0"
             >
                 <Languages className="h-5 w-5" />
             </button>
@@ -17,7 +17,7 @@ export function LangSwitcher({ lang, post }: { lang: Lang; post?: Post }) {
                 id="languages"
                 popover="auto"
                 translate="no"
-                className="fixed inset-auto top-16 right-4 m-0 w-60 rounded-2xl bg-container p-2 text-on-container shadow-lg short:top-12"
+                className="fixed inset-auto top-16 right-4 m-0 w-60 rounded-2xl bg-container p-2 text-on-container shadow-lg short:top-14"
             >
                 {langs.map((l) => {
                     const { href, machine } = post
