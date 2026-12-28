@@ -43,7 +43,7 @@ export function Article({ post, html }: { post: Post; html: string }) {
             </ul>
             <div
                 id="body"
-                className="prose mt-7 max-w-none rounded-box bg-base-100 px-5 py-6 wrap-break-word sm:px-9 sm:py-8 lg:prose-lg"
+                className="prose mt-7 max-w-none rounded-box bg-base-100 px-5 py-6 wrap-break-word sm:px-9 sm:py-8 lg:prose-lg prose-img:rounded-xl"
                 dangerouslySetInnerHTML={{ __html: html }}
             />
         </article>
