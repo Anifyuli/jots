@@ -2,6 +2,7 @@
 title: Kenalan dengan Kryu: SDK Manager for Android
 description: Aplikasi desktop untuk mengelola Android SDK, emulator, dan perangkat tanpa harus memasang Android Studio.
 date: 2026-12-28
+pinned: true
 ---
 
 Untuk membuat aplikasi Android dengan Flutter atau React Native, yang dibutuhkan sebenarnya cuma Android SDK. Editornya bisa apa saja. Namun, cara paling umum untuk mendapatkan SDK adalah memasang Android Studio, IDE lengkap yang belum tentu dipakai. Pilihan lainnya `sdkmanager` dan `avdmanager`, yang semuanya dijalankan lewat terminal.
