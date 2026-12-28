@@ -148,17 +148,3 @@
     display: block;
     overflow-x: auto;
 }
-
-.ornament {
-    animation: ornament 120s linear infinite;
-}
-@keyframes ornament {
-    to {
-        transform: rotate(1turn);
-    }
-}
-@media (prefers-reduced-motion: reduce) {
-    .ornament {
-        animation: none;
-    }
-}
